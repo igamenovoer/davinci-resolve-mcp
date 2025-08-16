@@ -21,7 +21,7 @@ from src.utils.resolve_connection import check_environment_variables, set_defaul
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-    handlers=[logging.StreamHandler()]
+    handlers=[logging.FileHandler('/tmp/davinci-resolve-mcp.log')] if os.getenv('MCP_DEV_MODE') else [logging.StreamHandler()]
 )
 logger = logging.getLogger("davinci-resolve-mcp.main")
 
@@ -46,6 +46,9 @@ def run_server(debug=False):
     # Run the server
     logger.info("Starting DaVinci Resolve MCP Server...")
     mcp.run()
+
+# Import the mcp server object at global level for MCP dev command
+from src.resolve_mcp_server import mcp
 
 def main():
     """Main entry point for the application."""

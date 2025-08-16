@@ -80,4 +80,9 @@ echo -e "${YELLOW}Using server script: $SERVER_PATH${NC}"
 echo ""
 
 cd "$ROOT_DIR"
-"$VENV_DIR/bin/mcp" dev "$SERVER_PATH" 
+
+# Set environment variable to enable file logging when running in MCP dev mode
+export MCP_DEV_MODE=1
+
+# Run the MCP server in development mode with the MCP Inspector
+"$VENV_DIR/bin/mcp" dev "src/main.py" 

@@ -88,7 +88,7 @@ from src.utils.project_properties import (
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-    handlers=[logging.StreamHandler()]
+    handlers=[logging.FileHandler('/tmp/davinci-resolve-mcp.log')] if os.getenv('MCP_DEV_MODE') else [logging.StreamHandler()]
 )
 logger = logging.getLogger("davinci-resolve-mcp")
 

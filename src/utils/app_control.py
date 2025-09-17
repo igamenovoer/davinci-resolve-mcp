@@ -8,13 +8,13 @@ This module provides functions for controlling DaVinci Resolve application:
 - Handling basic application functions
 """
 
-import os
 import logging
-import time
-import sys
+import os
 import platform
 import subprocess
-from typing import Dict, Any, Optional, Union, List
+import sys
+import time
+from typing import Any, Dict, List, Optional, Union
 
 # Configure logging
 logger = logging.getLogger("davinci-resolve-mcp.app_control")

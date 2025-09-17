@@ -36,11 +36,11 @@ os.environ["RESOLVE_SCRIPT_API"] = RESOLVE_API_PATH
 os.environ["RESOLVE_SCRIPT_LIB"] = RESOLVE_LIB_PATH
 sys.path.append(RESOLVE_MODULES_PATH)
 
-# Import the timeline_operations module from the project
-from src.api.timeline_operations import add_marker
-
 # Import DaVinci Resolve scripting
 import DaVinciResolveScript as dvr_script
+
+# Import the timeline_operations module from the project
+from src.api.timeline_operations import add_marker
 
 
 def main():

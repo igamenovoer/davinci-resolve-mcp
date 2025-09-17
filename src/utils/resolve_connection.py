@@ -3,8 +3,9 @@
 DaVinci Resolve Connection Utilities
 """
 
-import os
 import logging
+import os
+
 from .platform import get_platform, get_resolve_paths, setup_environment
 
 logger = logging.getLogger("davinci-resolve-mcp.connection")

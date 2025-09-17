@@ -5,7 +5,7 @@ DaVinci Resolve Media Operations
 
 import logging
 import os
-from typing import List, Dict, Any
+from typing import Any, Dict, List
 
 logger = logging.getLogger("davinci-resolve-mcp.media")
 

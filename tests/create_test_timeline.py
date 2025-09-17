@@ -13,14 +13,15 @@ Requirements:
     - requests module (pip install requests)
 """
 
-import os
-import sys
-import time
-import requests
 import logging
-import tempfile
+import os
 import subprocess
-from typing import Dict, Any, List, Optional
+import sys
+import tempfile
+import time
+from typing import Any, Dict, List, Optional
+
+import requests
 
 # Configure logging
 logging.basicConfig(

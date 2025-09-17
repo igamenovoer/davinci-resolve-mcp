@@ -4,7 +4,7 @@ DaVinci Resolve Timeline Operations
 """
 
 import logging
-from typing import List, Dict, Any, Optional
+from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger("davinci-resolve-mcp.timeline")
 

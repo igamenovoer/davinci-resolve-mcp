@@ -13,11 +13,12 @@ Requirements:
     - requests module (pip install requests)
 """
 
+import logging
 import sys
 import time
+from typing import Any, Dict
+
 import requests
-import logging
-from typing import Dict, Any
 
 # Configure logging
 logging.basicConfig(

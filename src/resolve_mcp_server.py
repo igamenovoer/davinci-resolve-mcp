@@ -6,10 +6,10 @@ A server that connects to DaVinci Resolve via the Model Context Protocol (MCP)
 Version: 1.3.8 - Improved Cursor Integration, Entry Point Standardization
 """
 
+import logging
 import os
 import sys
-import logging
-from typing import List, Dict, Any, Optional, Union
+from typing import Any, Dict, List, Optional, Union
 
 # Add src directory to Python path
 current_dir = os.path.dirname(os.path.abspath(__file__))
@@ -18,7 +18,7 @@ if src_dir not in sys.path:
     sys.path.insert(0, src_dir)
 
 # Import platform utilities
-from src.utils.platform import setup_environment, get_platform, get_resolve_paths
+from src.utils.platform import get_platform, get_resolve_paths, setup_environment
 
 # Setup platform-specific paths and environment variables
 paths = get_resolve_paths()
@@ -36,52 +36,53 @@ if RESOLVE_MODULES_PATH not in sys.path:
 # Import MCP
 from mcp.server.fastmcp import FastMCP
 
-# Import our utility functions
-from src.utils.platform import setup_environment, get_platform, get_resolve_paths
-from src.utils.object_inspection import (
-    inspect_object,
-    get_object_methods,
-    get_object_properties,
-    print_object_help,
-    convert_lua_to_python,
-)
-from src.utils.layout_presets import (
-    list_layout_presets,
-    save_layout_preset,
-    load_layout_preset,
-    export_layout_preset,
-    import_layout_preset,
-    delete_layout_preset,
-)
 from src.utils.app_control import (
-    quit_resolve_app,
     get_app_state,
-    restart_resolve_app,
-    open_project_settings,
     open_preferences,
+    open_project_settings,
+    quit_resolve_app,
+    restart_resolve_app,
 )
 from src.utils.cloud_operations import (
-    create_cloud_project,
-    import_cloud_project,
-    restore_cloud_project,
-    get_cloud_project_list,
-    export_project_to_cloud,
     add_user_to_cloud_project,
+    create_cloud_project,
+    export_project_to_cloud,
+    get_cloud_project_list,
+    import_cloud_project,
     remove_user_from_cloud_project,
+    restore_cloud_project,
 )
+from src.utils.layout_presets import (
+    delete_layout_preset,
+    export_layout_preset,
+    import_layout_preset,
+    list_layout_presets,
+    load_layout_preset,
+    save_layout_preset,
+)
+from src.utils.object_inspection import (
+    convert_lua_to_python,
+    get_object_methods,
+    get_object_properties,
+    inspect_object,
+    print_object_help,
+)
+
+# Import our utility functions
+from src.utils.platform import get_platform, get_resolve_paths, setup_environment
 from src.utils.project_properties import (
     get_all_project_properties,
-    get_project_property,
-    set_project_property,
-    get_timeline_format_settings,
-    set_timeline_format,
-    get_superscale_settings,
-    set_superscale_settings,
     get_color_settings,
+    get_project_info,
+    get_project_metadata,
+    get_project_property,
+    get_superscale_settings,
+    get_timeline_format_settings,
     set_color_science_mode,
     set_color_space,
-    get_project_metadata,
-    get_project_info,
+    set_project_property,
+    set_superscale_settings,
+    set_timeline_format,
 )
 
 # Configure logging
@@ -432,8 +433,8 @@ def save_project() -> str:
         if not success:
             try:
                 # Get a temporary file path in the same location as other project files
-                import tempfile
                 import os
+                import tempfile
 
                 temp_dir = tempfile.gettempdir()
                 temp_file = os.path.join(temp_dir, f"{project_name}_temp.drp")

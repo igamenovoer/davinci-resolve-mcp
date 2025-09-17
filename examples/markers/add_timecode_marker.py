@@ -5,9 +5,9 @@ Usage: ./add_timecode_marker.py <timecode> [color] [note]
 Example: ./add_timecode_marker.py 01:00:15:00 Red "My marker note"
 """
 
+import argparse
 import os
 import sys
-import argparse
 
 # Set environment variables for DaVinci Resolve scripting
 RESOLVE_API_PATH = (

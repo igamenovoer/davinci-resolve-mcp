@@ -4,8 +4,8 @@ Platform-specific functionality for DaVinci Resolve MCP Server
 """
 
 import os
-import sys
 import platform
+import sys
 
 
 def get_platform():

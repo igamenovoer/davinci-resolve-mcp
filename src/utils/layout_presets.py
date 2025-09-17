@@ -9,10 +9,10 @@ This module provides functions for working with DaVinci Resolve UI layout preset
 - Managing layout configurations
 """
 
-import os
 import json
 import logging
-from typing import Dict, List, Any, Optional, Union
+import os
+from typing import Any, Dict, List, Optional, Union
 
 # Configure logging
 logger = logging.getLogger("davinci-resolve-mcp.layout_presets")
@@ -35,8 +35,8 @@ def get_layout_preset_path(platform: str = None) -> str:
     Returns:
         Path to the layout presets directory
     """
-    import platform as platform_module
     import os
+    import platform as platform_module
 
     # Determine platform if not specified
     if platform is None:

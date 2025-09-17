@@ -15,11 +15,12 @@ Requirements:
 """
 
 import json
-import time
-import sys
-import requests
 import logging
-from typing import Dict, Any, List, Tuple, Optional
+import sys
+import time
+from typing import Any, Dict, List, Optional, Tuple
+
+import requests
 
 # Configure logging
 logging.basicConfig(

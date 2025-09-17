@@ -3,9 +3,9 @@
 Script to import folder content, organize in a bin, and add to timeline
 """
 
+import glob
 import os
 import sys
-import glob
 
 # Set environment variables for DaVinci Resolve scripting
 RESOLVE_API_PATH = (

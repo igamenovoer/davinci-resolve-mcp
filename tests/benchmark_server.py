@@ -18,17 +18,18 @@ Requirements:
     - requests, psutil modules (pip install requests psutil)
 """
 
+import argparse
+import json
+import logging
 import os
+import statistics
 import sys
 import time
-import json
-import argparse
-import statistics
-import requests
-import logging
-import psutil
-from typing import Dict, Any, List, Tuple, Optional
 from datetime import datetime
+from typing import Any, Dict, List, Optional, Tuple
+
+import psutil
+import requests
 
 # Configure logging
 logging.basicConfig(

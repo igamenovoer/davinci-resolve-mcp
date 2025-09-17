@@ -21,15 +21,16 @@ Requirements:
     - requests module (pip install requests)
 """
 
+import argparse
+import json
+import logging
 import os
 import sys
 import time
-import json
-import argparse
-import logging
-import requests
-from typing import Dict, Any, List, Tuple, Optional, Callable
 from datetime import datetime
+from typing import Any, Callable, Dict, List, Optional, Tuple
+
+import requests
 
 # Configure logging
 logging.basicConfig(

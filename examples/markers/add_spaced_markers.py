@@ -4,9 +4,9 @@ Add markers at regular intervals using proper timecode conversion
 This script adds markers at specified intervals starting from a given timecode
 """
 
+import argparse
 import os
 import sys
-import argparse
 
 # Set environment variables for DaVinci Resolve scripting
 RESOLVE_API_PATH = (
